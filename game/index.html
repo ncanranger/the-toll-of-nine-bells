@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Toll of Nine Bells — ASCII Roguelike</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;background:#0b0f14;color:#e8e3d5;font-family:ui-monospace,Menlo,Consolas,monospace}
+  #app{max-width:1280px;margin:0 auto;padding:10px 14px}
+  header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid #d8a94e;padding-bottom:6px}
+  h1{font-size:23px;white-space:nowrap;margin:0;letter-spacing:1px;color:#ffd76a} h1 small{font-size:13px;color:#9fb4c8;letter-spacing:0}
+  #seedline{font-size:13px;white-space:nowrap;color:#9fd08a;text-align:right}
+  #main{display:flex;gap:14px;margin-top:10px}
+  #mapwrap{flex:0 0 auto;background:#101722;border:1px solid #33475e;border-radius:8px;padding:10px 12px}
+  #regiontitle{font-size:17px;color:#ffd76a;margin-bottom:4px}
+  #map{font-size:19px;line-height:1.12;letter-spacing:2px;margin:0;white-space:pre}
+  #legend{font-size:11.5px;color:#9fb4c8;margin-top:6px;max-width:520px;line-height:1.5}
+  #side{flex:1;min-width:340px;display:flex;flex-direction:column;gap:8px}
+  .panel{background:#121b28;border:1px solid #33475e;border-radius:8px;padding:6px 10px;font-size:13.5px;line-height:1.38}
+  .panel b{color:#ffd76a} .quest{border-color:#d8a94e;background:#1a1c14}
+  .clue{color:#bfe8ff} .warn{color:#ff9a7a} .good{color:#9fd08a}
+  .bar{height:10px;background:#263447;border-radius:5px;overflow:hidden;display:inline-block;width:130px;vertical-align:middle}
+  .bar i{display:block;height:100%;background:#e05a4e} .bar.breath i{background:#6ab6d8} .bar.echo i{background:#c9b8e8}
+  #choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+  .choice{background:#17263a;border:2px solid #d8a94e;border-radius:8px;padding:7px 10px;font-size:13.5px;line-height:1.38;cursor:pointer;text-align:left;color:#e8e3d5;font-family:inherit}
+  .choice:hover{background:#1f3350} .choice .k{display:inline-block;background:#ffd76a;color:#111;border-radius:4px;padding:0 7px;font-weight:700;margin-right:6px}
+  .choice .price{color:#ff9a7a} .choice .gain{color:#9fd08a}
+  #choicetitle{margin-top:10px;font-size:16px;color:#ffd76a}
+  #log{background:#0e141d;border:1px solid #263447;border-radius:8px;padding:6px 11px;font-size:13px;line-height:1.4;height:60px;overflow:hidden;margin-top:10px;color:#c8d4e2}
+  #controls{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#9fb4c8;flex-wrap:wrap}
+  .touch button{background:#17263a;color:#e8e3d5;border:1px solid #33475e;border-radius:6px;font-size:17px;padding:7px 13px;margin:2px;cursor:pointer;font-family:inherit}
+  #overlay{position:fixed;inset:0;background:rgba(5,8,12,.88);display:none;align-items:center;justify-content:center;z-index:5}
+  #overlay .card{background:#141e2c;border:2px solid #ffd76a;border-radius:12px;padding:28px 36px;max-width:820px;font-size:17px;line-height:1.6}
+  #overlay h2{color:#ffd76a;font-size:30px;margin:0 0 10px}
+  @media(max-width:900px){#main{flex-direction:column}#map{font-size:15px}#choices{grid-template-columns:1fr 1fr}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>THE TOLL OF NINE BELLS <small>an ASCII roguelike — every loud deed echoes back</small></h1><div id="seedline"></div></header>
+  <div id="main">
+    <div id="mapwrap"><div id="regiontitle"></div><pre id="map" aria-label="ASCII map. You are @. Move with arrow keys or WASD."></pre><div id="legend"></div></div>
+    <div id="side"></div>
+  </div>
+  <div id="choicetitle"></div>
+  <div id="choices"></div>
+  <div id="log" role="status" aria-live="polite"></div>
+  <div id="controls">
+    <div>Move <b>←↑↓→ / WASD / vi-keys</b> · bump = strike · <b>1–4</b> priced choice · <b>Q–P</b> gear verbs · <b>.</b> wait · <b>N</b> new seed · <b>R</b> restart · touch buttons →</div>
+    <div class="touch">
+      <button data-move="0,-1">↑</button><button data-move="-1,0">←</button><button data-move="0,1">↓</button><button data-move="1,0">→</button>
+      <button data-choice="strike">1 Strike</button><button data-choice="shove">2 Shove</button><button data-choice="pin">3 Pin</button><button data-choice="step">4 Step</button>
+    </div>
+  </div>
+  <div id="credits" style="font-size:12px;color:#71879c;margin-top:6px"></div>
+</div>
+<div id="overlay"><div class="card" id="overlaycard"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
